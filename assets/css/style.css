@@ -1,0 +1,126 @@
+body{
+    overflow:hidden;
+    background:#000;
+}
+
+/* ===========================
+   NAVBAR
+=========================== */
+
+.navbar{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    padding:20px 34px;
+    background:transparent;
+    z-index:100;
+    font-family:"Inter", sans-serif;
+}
+
+.nav-container{
+    display:grid;
+    grid-template-columns:auto auto auto auto auto;
+    align-items:start;
+    gap:100px;
+}
+
+.logo{
+    font-size:2rem;
+    font-weight:500;
+    color:#fff;
+    text-decoration:none;
+    letter-spacing:-1px;
+    font-weight:700;
+}
+
+.nav-column{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+.nav-column a {
+    display: flex;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    font-size: 16px;
+    line-height: 1.3;
+    transition: .3s;
+    font-weight: 400;
+    flex-direction: column;
+}
+
+.nav-column a:hover{
+    opacity:.55;
+}
+
+.btn-talk {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    color: #111;
+    padding: 14px 22px;
+    text-decoration: none;
+    font-size: 16px;
+    transition: .3s;
+    margin-left: auto;
+    font-weight:500;
+    position: relative;
+    overflow: hidden;
+    text-wrap: nowrap;
+}
+.btn-talk>span {
+    display: flex;
+    transition: .3s;
+    overflow: hidden;
+    position: relative;
+
+}
+.btn-talk:hover {
+    background: #d0d0d0;
+}
+.btn-talk span{
+    transition:.3s;
+}
+
+
+
+@media (max-width:991px){
+
+.nav-container{
+
+    grid-template-columns:1fr;
+    gap:24px;
+
+}
+
+.btn-talk{
+
+    width:max-content;
+
+}
+
+}
+
+/* ===========================
+   liquid_container
+=========================== */
+
+#liquid_container{
+    width:100vw;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+}
+
+canvas{
+    display:block;
+}

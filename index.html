@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Liquid Water Simulation</title>
+<!-- Inter Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script> 
+<script src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js"></script> 
+</head>
+<body>
+
+    <nav class="navbar">
+    <div class="nav-container">
+
+        <a href="#" class="logo">
+            Water Simulation
+        </a>
+
+        <div class="nav-column">
+           
+             <a anm-stagger-btn="wrap" anm-direction="up" anm-reverse="true" href="#"> <span anm-stagger-btn="text">Branding Studio</span></a>
+             <a anm-stagger-btn="wrap" anm-direction="up" anm-reverse="true" href="#"> <span anm-stagger-btn="text">Design News</span></a>
+           
+        </div>
+
+        <div class="nav-column">
+            <a anm-stagger-btn="wrap" anm-direction="up" anm-reverse="true" href="#"> <span anm-stagger-btn="text">Work</span></a>
+            <a anm-stagger-btn="wrap" anm-direction="up" anm-reverse="true" href="#"> <span anm-stagger-btn="text">About</span></a>
+            <a anm-stagger-btn="wrap" anm-direction="up" anm-reverse="true" href="#"> <span anm-stagger-btn="text">Services</span></a>
+        </div>
+
+        <div class="nav-column">
+            <a anm-stagger-btn="wrap" anm-direction="up" anm-reverse="true" href="#">   <span anm-stagger-btn="text">Instagram</span></a>
+            <a anm-stagger-btn="wrap" anm-direction="up" anm-reverse="true" href="#"> <span anm-stagger-btn="text">LinkedIn</span></a>
+        </div>
+
+        <a anm-stagger-btn="wrap" anm-direction="up" anm-reverse="true"  href="#" class="btn-talk">
+          <span> <span anm-stagger-btn="text">Lets Talk</span> </span>
+            <span>→</span>
+        </a>
+
+    </div>
+</nav>
+    <div id="liquid_container"></div>
+
+    <script src="assets/js/simulation.js"></script>
+    <script src="assets/js/main.js"></script>
+
+</body>
+</html>
