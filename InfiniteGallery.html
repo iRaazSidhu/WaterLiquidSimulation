@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Document</title>
+    <style>
+       html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+#infiniteGallery {
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+
+    min-height: 600px;
+
+    overflow: hidden;
+
+    background: #000;
+
+    cursor: grab;
+
+    touch-action: none;
+    user-select: none;
+
+    overscroll-behavior: none;
+}
+
+#infiniteGallery.dragging {
+    cursor: grabbing;
+}
+
+#galleryScene {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+}
+
+.infinity-tile {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform-origin: 0 0;
+
+    will-change: transform, opacity;
+
+    pointer-events: none;
+}
+
+.infinity-tile img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    pointer-events: none;
+    user-select: none;
+
+    -webkit-user-drag: none;
+}  </style>
+</head>
+<body>
+    <section id="infiniteGallery">
+        <div id="galleryScene"></div>
+    </section>
+
+    <script src="/assets/js/InfiniteGallery.js"></script>
+</body>
+</html>

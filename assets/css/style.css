@@ -1,5 +1,5 @@
 body{
-    overflow:hidden;
+   
     background:#000;
 }
 
@@ -123,4 +123,57 @@ body{
 
 canvas{
     display:block;
+}
+
+.hero{
+    width:100vw;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+    background: url(https://cdn.prod.website-files.com/6a3d61e4143953dc017c5797/6a61cbbe8cffd3bec04440de_pexels-steve-29708309.jpg) no-repeat center center;
+    background-size: cover;
+}
+
+.noise {
+    z-index: 100003;
+    opacity: 0.09;
+    pointer-events: none;
+    mix-blend-mode: color-dodge;
+    background-image: url(https://cdn.prod.website-files.com/695f9b8…/696a602…_grainOverlay.gif);
+    background-size: 120px;
+    display: block;
+    position: fixed;
+    background-position: 0px 0px;
+    inset: 0%; }
+
+    canvas {
+    pointer-events: none;
+    display: block;
+    position: fixed;
+    inset: 0%; }
+
+.hero_section{
+    width:100vw;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+   z-index: 1;
+}
+
+.section{
+    width:100vw;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+   z-index: 1;
 }

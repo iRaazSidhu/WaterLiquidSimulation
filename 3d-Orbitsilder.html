@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>3D Orbit Gallery</title>
+
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+
+body {
+    background: #040508;
+
+    color: #ffffff;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================================
+   INTRO
+========================================= */
+
+.intro {
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    background: #040508;
+}
+
+
+.intro h1 {
+    font-size: clamp(
+        48px,
+        10vw,
+        150px
+    );
+
+    text-transform: uppercase;
+}
+
+
+.intro p {
+    margin-top: 20px;
+
+    opacity: 0.6;
+}
+
+
+/* =========================================
+   ORBIT SECTION
+========================================= */
+
+.orbit-section {
+    position: relative;
+
+    width: 100%;
+
+    height: 100vh;
+
+    overflow: hidden;
+
+    background: #c3c3c3;
+
+    color: #080808;
+}
+
+
+/* =========================================
+   THREE CANVAS
+========================================= */
+
+.orbit-canvas {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    z-index: 1;
+}
+
+
+/* =========================================
+   CENTER TEXT
+========================================= */
+
+.orbit-content {
+    position: absolute;
+
+    z-index: 2;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    width: 100%;
+
+    text-align: center;
+
+    pointer-events: none;
+}
+
+
+.orbit-small {
+    margin-bottom: 20px;
+
+    font-size: 12px;
+
+    letter-spacing: 0.2em;
+}
+
+
+.orbit-content h2 {
+    font-size: clamp(
+        60px,
+        12vw,
+        180px
+    );
+
+    line-height: 0.8;
+
+    font-weight: 500;
+
+    text-transform: uppercase;
+}
+
+
+.orbit-content h2 span {
+    display: block;
+}
+
+
+.orbit-description {
+    margin-top: 30px;
+
+    font-size: 16px;
+
+    line-height: 1.5;
+
+    opacity: 0.75;
+}
+
+
+/* =========================================
+   SCROLL LABEL
+========================================= */
+
+.scroll-indicator {
+    position: absolute;
+
+    z-index: 4;
+
+    bottom: 30px;
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    font-size: 12px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.2em;
+}
+
+
+/* =========================================
+   NEXT SECTION
+========================================= */
+
+.after-section {
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #040508;
+}
+
+
+.after-section h2 {
+    font-size: clamp(
+        40px,
+        8vw,
+        120px
+    );
+}
+
+
+.after-section p {
+    margin-top: 20px;
+
+    opacity: 0.6;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+
+    .orbit-content h2 {
+        font-size: 18vw;
+    }
+
+    .orbit-description {
+        font-size: 14px;
+    }
+
+}
+    </style>
+
+    <!-- THREE.JS -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three":
+            "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
+
+            "three/addons/":
+            "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
+        }
+    }
+    </script>
+
+    <!-- GSAP -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js">
+    </script>
+
+    <!-- GSAP ScrollTrigger -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js">
+    </script>
+</head>
+
+<body>
+
+    <!-- Normal Website Section -->
+    <section class="intro">
+        <h1>
+            Scroll Down
+        </h1>
+
+        <p>
+            Three.js + GSAP 3D Orbit
+        </p>
+    </section>
+
+
+    <!-- ==================================================
+         3D ORBIT
+    =================================================== -->
+
+    <section
+        id="orbitSection"
+        class="orbit-section"
+    >
+
+        <canvas
+            id="orbitCanvas"
+            class="orbit-canvas"
+        ></canvas>
+
+
+        <div class="orbit-content">
+
+            <p class="orbit-small">
+                CREATIVE ARCHIVE
+            </p>
+
+            <h2>
+                Design in
+                <span>Motion</span>
+            </h2>
+
+            <p class="orbit-description">
+                Exploring ideas through daily
+                design practice.
+            </p>
+
+        </div>
+
+
+        <div class="scroll-indicator">
+            Scroll
+        </div>
+
+    </section>
+
+
+    <!-- Normal Website Section -->
+
+    <section class="after-section">
+
+        <h2>
+            Orbit Complete
+        </h2>
+
+        <p>
+            Your normal website continues here.
+        </p>
+
+    </section>
+
+
+    <script
+        type="module"
+        src="orbit.js"
+    ></script>
+
+</body>
+</html>
